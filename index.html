@@ -46,12 +46,12 @@ nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:
 .g1{width:520px;height:520px;right:-120px;top:-160px;background:radial-gradient(circle,#fff 0 20%,#dfe6ff 45%,transparent 70%)}
 .g2{width:420px;height:420px;left:-140px;bottom:-160px;background:radial-gradient(circle,#ffd6ee,transparent 70%)}
 .g3{width:360px;height:360px;right:24%;bottom:-180px;background:radial-gradient(circle,#c9f1ff,transparent 70%)}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(36px,6vw,80px)}
-.book{background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 30px 60px -36px rgba(40,50,120,.45);backdrop-filter:blur(8px)}
-.book h1{font:300 clamp(34px,4.4vw,46px)/1.02 Jost,sans-serif;margin:0 0 6px}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(28px,5vh,64px)}
+.book{background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:22px;padding:24px 28px;box-shadow:0 30px 60px -36px rgba(40,50,120,.45);backdrop-filter:blur(8px)}
+.book h1{font:300 clamp(32px,3.8vw,44px)/1.02 Jost,sans-serif;margin:0 0 6px}
 .book h1 span{background:linear-gradient(90deg,var(--blue),var(--lilac));-webkit-background-clip:text;background-clip:text;color:transparent}
 .book p{margin:0 0 18px;color:var(--soft);font-size:15px}
-.row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:12px}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:10px}
 .row label{font-weight:600;font-size:14px}
 input[type=text],select{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:1px solid rgba(20,20,42,.18);border-radius:10px;background:#fff;color:var(--ink)}
 .seats{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:14px 0}
@@ -60,7 +60,7 @@ input[type=text],select{width:100%;font:16px Inter,sans-serif;padding:10px 12px;
 input[type=radio],input[type=checkbox]{accent-color:var(--blue);width:18px;height:18px}
 .book .pill{width:100%;text-align:center;padding:14px;font-size:16px}
 .note{text-align:center;font-size:13px;color:var(--soft);margin-top:10px}
-.badges{display:flex;justify-content:space-between;gap:8px;margin-top:18px;flex-wrap:wrap}
+.badges{display:flex;justify-content:space-between;gap:8px;margin-top:14px;flex-wrap:wrap}
 .badge{flex:1 1 0;min-width:80px;text-align:center;padding:8px 6px;border-radius:12px;font:500 11px/1.25 Inter,sans-serif;color:var(--blue);background:linear-gradient(180deg,#fff,#eef1ff);border:1px solid #d9e0ff}
 .badge b{display:block;font:400 13px Michroma,sans-serif;color:var(--ink)}
 .stage{position:relative;min-height:440px;display:grid;place-items:center}
@@ -86,8 +86,8 @@ input[type=radio],input[type=checkbox]{accent-color:var(--blue);width:18px;heigh
 .view{display:none}
 .view.on{display:block;animation:enter .5s ease both}
 @keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.hero.view.on{display:grid;align-items:center;min-height:calc(100svh - 64px)}
-.hero.view .wrap{width:100%}
+.hero.view.on{display:flex;flex-direction:column;min-height:calc(100svh - 64px)}
+.hero.view .wrap{width:100%;margin-block:auto}
 body[data-view=book] footer{display:none}
 .links a[aria-current=page]{color:var(--blue)}
 .links a.pill[aria-current=page]{color:#fff}
@@ -222,7 +222,7 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--soft);text-align:center;bo
 <section class="hero view" id="v-book">
   <div class="rays"></div><i class="glow g1"></i><i class="glow g2"></i><i class="glow g3"></i>
   <div class="wrap">
-    <form class="book" id="book" autocomplete="off">
+    <form class="book" id="booking" autocomplete="off">
       <h1>book your <span>ride</span> now</h1>
       <p>Line BPM 338. Four stops across one term, from Autopilot to Here. The heartbeat slows at every stop.</p>
       <div class="row"><label for="nm">Name</label><input type="text" id="nm" placeholder="Passenger" maxlength="24"></div>
@@ -479,7 +479,7 @@ function go(v){
   document.body.dataset.view = v;
   document.querySelectorAll('.links a').forEach(a => { if (a.getAttribute('href')==='#'+v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   if (v!=='itinerary') closeAll();
-  try { scrollTo(0,0); } catch(e) {}
+  try { scrollTo(0,0); document.querySelector('.hero').scrollTop = 0; } catch(e) {}
   try { if (location.hash !== '#'+v) history.replaceState(null,'','#'+v); } catch(e) {}
 }
 // every in-page link switches screens in script, so it also works inside previews that block navigation
@@ -497,7 +497,7 @@ function issue(){
   $('#pname').textContent = name; $('#pseat').textContent = seat; $('#pfrom').textContent = $('#from').value;
   $('#pref').textContent = qr(name + seat);
 }
-$('#book').addEventListener('submit', e => e.preventDefault());
+$('#booking').addEventListener('submit', e => e.preventDefault());
 $('#board').addEventListener('click', () => {
   if (!$('#ok').checked) { $('#msg').textContent = 'Tick the box above first. Every feeling needs a seat.'; $('#msg').style.color = '#d6336c'; $('.agree').animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:300}); return; }
   $('#msg').style.color = '';
